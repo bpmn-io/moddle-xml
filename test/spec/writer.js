@@ -35,7 +35,7 @@ describe('Writer', function() {
         var root = model.create('props:Root');
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -68,7 +68,7 @@ describe('Writer', function() {
         root.set('bounds', datatypesModel.create('dt:Rect', { y: 100 }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -88,7 +88,7 @@ describe('Writer', function() {
         root.set('xmiBounds', datatypesModel.create('dt:Rect', { y: 100 }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -112,7 +112,7 @@ describe('Writer', function() {
         }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -136,7 +136,7 @@ describe('Writer', function() {
         }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -163,7 +163,7 @@ describe('Writer', function() {
         }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -193,7 +193,7 @@ describe('Writer', function() {
         }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -221,7 +221,7 @@ describe('Writer', function() {
         }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -245,7 +245,7 @@ describe('Writer', function() {
         root.set('bounds', datatypesModel.create('dt:Rect', { y: 100 }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -266,7 +266,7 @@ describe('Writer', function() {
         root.set('bounds', datatypesModel.create('dt:Rect', { y: 100 }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -290,7 +290,7 @@ describe('Writer', function() {
         otherBounds.push(datatypesModel.create('do:Rect', { x: 100 }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -317,7 +317,7 @@ describe('Writer', function() {
         otherBounds.push(datatypesModel.create('dt:Rect', { y: 100 }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -346,7 +346,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -371,7 +371,7 @@ describe('Writer', function() {
         var root = propertiesModel.create('props:WithBody', { someBody: body });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -393,7 +393,7 @@ describe('Writer', function() {
         var simple = replaceModel.create('r:Extension', { value: '' });
 
         // when
-        var xml = writer.toXML(simple);
+        var { xml } = writer.toXML(simple);
 
         var expectedXml =
         '<r:Extension xmlns:r="http://replace">' +
@@ -421,7 +421,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<props:baseWithId xmlns:props="http://properties" id="FOO&#10;BAR" />');
@@ -440,7 +440,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<ext:root xmlns:ext="http://extended" id="FOO" />');
@@ -461,7 +461,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -486,7 +486,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<props:baseWithId xmlns:props="http://properties" />');
@@ -505,7 +505,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<props:baseWithId xmlns:props="http://properties" />');
@@ -526,7 +526,7 @@ describe('Writer', function() {
         var attributes = model.create('props:Attributes', { integerValue: 1000 });
 
         // when
-        var xml = writer.toXML(attributes);
+        var { xml } = writer.toXML(attributes);
 
         // then
         expect(xml).to.eql('<props:attributes xmlns:props="http://properties" integerValue="1000" />');
@@ -541,7 +541,7 @@ describe('Writer', function() {
         var complex = model.create('props:Complex', { id: '<>\n&' });
 
         // when
-        var xml = writer.toXML(complex);
+        var { xml } = writer.toXML(complex);
 
         // then
         expect(xml).to.eql('<props:complex xmlns:props="http://properties" id="&#60;&#62;&#10;&#38;" />');
@@ -558,7 +558,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<props:simpleBodyProperties xmlns:props="http://properties">' +
@@ -580,7 +580,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<props:simpleBodyProperties xmlns:props="http://properties">' +
@@ -602,7 +602,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<props:simpleBodyProperties xmlns:props="http://properties">\n' +
@@ -624,7 +624,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<props:simpleBodyProperties xmlns:props="http://properties">' +
@@ -648,7 +648,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<props:simpleBodyProperties xmlns:props="http://properties">\n' +
@@ -679,7 +679,7 @@ describe('Writer', function() {
         var embedding = model.create('props:Embedding', { embeddedComplex: complexCount });
 
         // when
-        var xml = writer.toXML(embedding);
+        var { xml } = writer.toXML(embedding);
 
         var expectedXml =
           '<props:embedding xmlns:props="http://properties">' +
@@ -700,7 +700,7 @@ describe('Writer', function() {
         var container = model.create('props:WithProperty', { propertyName: propertyValue });
 
         // when
-        var xml = writer.toXML(container);
+        var { xml } = writer.toXML(container);
 
         var expectedXml =
           '<props:withProperty xmlns:props="http://properties">' +
@@ -730,7 +730,7 @@ describe('Writer', function() {
         any.push(containedCollection);
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<props:root xmlns:props="http://properties">' +
@@ -765,7 +765,7 @@ describe('Writer', function() {
         elements.push(extendedModel.create('ext:Base'));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<ext:root xmlns:ext="http://extended" xmlns:props="http://properties">' +
@@ -796,7 +796,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -820,7 +820,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<props:simpleBody xmlns:props="http://properties">textContent</props:simpleBody>');
@@ -837,7 +837,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<props:simpleBody xmlns:props="http://properties">' +
@@ -862,8 +862,8 @@ describe('Writer', function() {
         });
 
         // when
-        var xml1 = writer.toXML(root1);
-        var xml2 = writer.toXML(root2);
+        var { xml: xml1 } = writer.toXML(root1);
+        var { xml: xml2 } = writer.toXML(root2);
 
         var expectedXml =
           '<props:simpleBody xmlns:props="http://properties">' +
@@ -886,7 +886,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<props:simpleBody xmlns:props="http://properties">' +
@@ -914,7 +914,7 @@ describe('Writer', function() {
         var root = model.create('props:Root');
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<props:root xmlns:props="http://properties" />');
@@ -929,7 +929,7 @@ describe('Writer', function() {
         var root = noAliasModel.create('na:Root');
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<na:Root xmlns:na="http://noalias" />');
@@ -950,7 +950,7 @@ describe('Writer', function() {
         var root = model.create('props:Root');
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<props:root xmlns:props="http://properties" />');
@@ -967,7 +967,7 @@ describe('Writer', function() {
         root.get('any').push(extendedModel.create('ext:ExtendedComplex'));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<props:root xmlns:props="http://properties" ' +
@@ -988,7 +988,7 @@ describe('Writer', function() {
         var root = extendedModel.create('props:Root', { ':xmlns': 'http://properties' });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<root xmlns="http://properties" />');
@@ -1007,7 +1007,7 @@ describe('Writer', function() {
         any.push(extendedModel.create('props:Attributes', { id: 'Attributes_2' }));
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml)
@@ -1031,7 +1031,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<root xmlns="http://properties" xmlns:foo="http://fooo" id="Root" foo:bar="BAR" />');
@@ -1046,7 +1046,7 @@ describe('Writer', function() {
         var root = extendedModel.create('props:Root', { 'xmlns:foo': 'http://properties', id: 'Root' });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<foo:root xmlns:foo="http://properties" id="Root" />');
@@ -1068,7 +1068,7 @@ describe('Writer', function() {
         var referencingSingle = model.create('props:ReferencingSingle', { referencedComplex: complex });
 
         // when
-        var xml = writer.toXML(referencingSingle);
+        var { xml } = writer.toXML(referencingSingle);
 
         // then
         expect(xml).to.eql('<props:referencingSingle xmlns:props="http://properties" referencedComplex="Complex_1" />');
@@ -1088,7 +1088,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(referencingCollection);
+        var { xml } = writer.toXML(referencingCollection);
 
         // then
         expect(xml).to.eql(
@@ -1112,7 +1112,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(attrReferenceCollection);
+        var { xml } = writer.toXML(attrReferenceCollection);
 
         // then
         expect(xml).to.eql('<props:attributeReferenceCollection xmlns:props="http://properties" refs="ComplexCount_1 ComplexNesting_1" />');
@@ -1131,7 +1131,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(referencingCollection);
+        var { xml } = writer.toXML(referencingCollection);
 
         // then
         expect(xml).to.eql(
@@ -1163,7 +1163,7 @@ describe('Writer', function() {
                         '</r:Extension>';
 
       // when
-      var xml = writer.toXML(element);
+      var { xml } = writer.toXML(element);
 
       // then
       expect(xml).to.eql(expectedXml);
@@ -1190,7 +1190,7 @@ describe('Writer', function() {
                         '</r:Extension>';
 
       // when
-      var xml = writer.toXML(element);
+      var { xml } = writer.toXML(element);
 
       // then
       expect(xml).to.eql(expectedXml);
@@ -1216,7 +1216,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<e:root xmlns:e="http://extensions" ' +
@@ -1239,7 +1239,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql('<e:root xmlns:e="http://extensions" xmlns:foo="http://fooo" foo:bar="BAR" />');
@@ -1271,7 +1271,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -1296,7 +1296,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -1320,7 +1320,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         // then
         expect(xml).to.eql(
@@ -1362,7 +1362,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<e:root xmlns:e="http://extensions" xmlns:other="http://other">' +
@@ -1401,7 +1401,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<b:Root xmlns:b="http://base" xmlns:c="http://custom">' +
@@ -1421,7 +1421,7 @@ describe('Writer', function() {
       var root = extensionModel.create('b:Root', { customAttr: 666 });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<b:Root xmlns:b="http://base" xmlns:c="http://custom" c:customAttr="666" />';
@@ -1447,7 +1447,7 @@ describe('Writer', function() {
         genericCollection: [ property1, property2, any ]
       });
 
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<b:Root xmlns:b="http://base" xmlns:c="http://custom" ' +
@@ -1491,7 +1491,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<e:root xmlns:e="http://extensions" ' +
@@ -1514,7 +1514,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<e_1:root xmlns:e_1="http://extensions" ' +
@@ -1540,7 +1540,7 @@ describe('Writer', function() {
         });
 
         // when
-        var xml = writer.toXML(root);
+        var { xml } = writer.toXML(root);
 
         var expectedXml =
           '<e_1:root xmlns:e_1="http://extensions" ' +
@@ -1565,7 +1565,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<e:root xmlns:e="http://extensions" ' +
@@ -1586,10 +1586,120 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml, warnings } = writer.toXML(root);
 
       // then
       expect(xml).to.eql('<e:root xmlns:e="http://extensions" />');
+
+      expect(warnings).to.have.length(1);
+
+      var warning = warnings[0];
+
+      expect(warning.message).to.eql('missing namespace information for <foo:bar=BAR>');
+      expect(warning.element).to.equal(root);
+      expect(warning.property).to.eql('foo:bar');
+      expect(warning.value).to.eql('BAR');
+      expect(warning.error).to.be.an('error');
+    });
+
+
+    it('should warn on unknown namespace prefix on nested element', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var child = extensionModel.createAny('bar:bar', 'http://bar', {
+        'xmlns:bar': 'http://bar',
+        'foo:bar': 'BAR'
+      });
+
+      var root = extensionModel.create('e:Root', {
+        extensions: [ child ]
+      });
+
+      // when
+      var { warnings } = writer.toXML(root);
+
+      // then
+      expect(warnings).to.have.length(1);
+      expect(warnings[0].element).to.equal(child);
+    });
+
+
+    it('should collect warnings per export', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var first = writer.toXML(extensionModel.create('e:Root', {
+        'foo:bar': 'BAR'
+      }));
+
+      // when
+      var second = writer.toXML(extensionModel.create('e:Root'));
+
+      // then
+      expect(first.warnings).to.have.length(1);
+      expect(second.warnings).to.be.empty;
+    });
+
+
+    it('should return warnings when writing to custom writer', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var output = '';
+
+      var customWriter = {
+        write: function(str) {
+          output += str;
+        }
+      };
+
+      var root = extensionModel.create('e:Root', {
+        'foo:bar': 'BAR'
+      });
+
+      // when
+      var result = writer.toXML(root, customWriter);
+
+      // then
+      expect(output).to.eql('<e:root xmlns:e="http://extensions" />');
+
+      expect(result.xml).not.to.exist;
+      expect(result.warnings).to.have.length(1);
+    });
+
+
+    it('should attach warnings to error', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var failingWriter = {
+        write: function() {
+          throw new Error('write failed');
+        }
+      };
+
+      var root = extensionModel.create('e:Root', {
+        'foo:bar': 'BAR'
+      });
+
+      // when
+      var error;
+
+      try {
+        writer.toXML(root, failingWriter);
+      } catch (e) {
+        error = e;
+      }
+
+      // then
+      expect(error).to.exist;
+      expect(error.message).to.eql('write failed');
+      expect(error.warnings).to.have.length(1);
     });
 
 
@@ -1626,7 +1736,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<root xmlns="http://extensions">' +
@@ -1662,7 +1772,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<root xmlns="http://extensions">' +
@@ -1693,7 +1803,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<root xmlns="http://extensions" xmlns:bar="http://bar">' +
@@ -1727,7 +1837,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<root xmlns="http://extensions" xmlns:otherBar="http://bar" ' +
@@ -1758,7 +1868,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<root xmlns="http://extensions" xmlns:otherBar="http://bar">' +
@@ -1789,7 +1899,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<root xmlns="http://properties">' +
@@ -1821,7 +1931,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       var expectedXml =
         '<root xmlns="http://extended" id="ROOT">' +
@@ -1856,7 +1966,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       // then
       expect(xml).to.eql(
@@ -1882,7 +1992,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       // then
       expect(xml).to.eql(
@@ -1908,7 +2018,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       // then
       expect(xml).to.eql(
@@ -1944,7 +2054,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       // then
       expect(xml).to.eql(
@@ -1990,7 +2100,7 @@ describe('Writer', function() {
     });
 
     // when
-    var xml = writer.toXML(root);
+    var { xml } = writer.toXML(root);
 
     var expectedXML =
       '<props:root xmlns:props="http://properties" xmlns:ext="http://extended">' +
@@ -2022,7 +2132,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       // then
       expect(xml).to.eql(
@@ -2046,7 +2156,7 @@ describe('Writer', function() {
       });
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       // then
       expect(xml).to.eql(
@@ -2084,7 +2194,7 @@ describe('Writer', function() {
       }));
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       // then
       expect(xml).to.eql(
@@ -2111,7 +2221,7 @@ describe('Writer', function() {
       }));
 
       // when
-      var xml = writer.toXML(root);
+      var { xml } = writer.toXML(root);
 
       // then
       expect(xml).to.eql(

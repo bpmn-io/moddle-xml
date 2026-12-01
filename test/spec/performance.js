@@ -68,7 +68,7 @@ describe('performance', function() {
   }
 
   function write(element) {
-    return new Writer({ preamble: false }).toXML(element);
+    return new Writer({ preamble: false }).toXML(element).xml;
   }
 
   function read(xml) {
@@ -91,6 +91,26 @@ describe('performance', function() {
     var elementCount = (xml.match(/<props:complexNesting/g) || []).length;
 
     expect(elementCount).to.eql(DEPTH + 1);
+  });
+
+
+  it('should collect warnings on deeply nested document', function() {
+
+    // given
+    var root = createDeepModdle(DEPTH);
+
+    var element = root;
+
+    while (element) {
+      element.$attrs[ 'foo:bar' ] = 'BAR';
+      element = element.get('nested')[0];
+    }
+
+    // when
+    var { warnings } = new Writer({ preamble: false }).toXML(root);
+
+    // then
+    expect(warnings).to.have.length(DEPTH + 1);
   });
 
 

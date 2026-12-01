@@ -91,9 +91,16 @@ cars.get('cars').push(model.create('my:Car', { power: 10 }));
 var options = { format: false, preamble: false };
 var writer = new Writer(options);
 
-var xml = writer.toXML(bar);
+var {
+  xml,
+  warnings
+} = writer.toXML(bar);
 
 console.log(xml); // <my:root xmlns:props="http://mypackage"> ... <my:car power="10" /></my:root>
+
+if (warnings.length) {
+  console.log('export warnings', warnings); // e.g. generic attributes that could not be written
+}
 ```
 
 ## License
