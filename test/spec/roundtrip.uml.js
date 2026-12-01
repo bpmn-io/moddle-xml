@@ -47,7 +47,7 @@ describe('Roundtrip - UML', function() {
       rootElement
     } = await reader.fromXML(input, rootHandler);
 
-    const output = writer.toXML(rootElement);
+    const { xml: output } = writer.toXML(rootElement);
 
     // then
     expect(output).to.eql(input);

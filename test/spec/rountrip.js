@@ -43,7 +43,7 @@ describe('Roundtrip', function() {
       rootElement
     } = await reader.fromXML(input, rootHandler);
 
-    var output = writer.toXML(rootElement);
+    var { xml: output } = writer.toXML(rootElement);
 
     // then
     expect(output).to.eql(
@@ -74,7 +74,7 @@ describe('Roundtrip', function() {
       rootElement
     } = await reader.fromXML(input, rootHandler);
 
-    var output = writer.toXML(rootElement);
+    var { xml: output } = writer.toXML(rootElement);
 
     // then
     expect(output).to.eql(
@@ -107,7 +107,7 @@ describe('Roundtrip', function() {
       rootElement
     } = await reader.fromXML(input, rootHandler);
 
-    var output = writer.toXML(rootElement);
+    var { xml: output } = writer.toXML(rootElement);
 
     expect(output).to.eql(
       '<root:complexNesting xmlns:root="http://properties" xmlns:ext="http://extended" xml:lang="en">' +
@@ -136,7 +136,7 @@ describe('Roundtrip', function() {
       rootElement
     } = await reader.fromXML(input, rootHandler);
 
-    var output = writer.toXML(rootElement);
+    var { xml: output } = writer.toXML(rootElement);
 
     // then
     expect(output).to.eql(
@@ -163,7 +163,7 @@ describe('Roundtrip', function() {
       rootElement
     } = await reader.fromXML(input, rootHandler);
 
-    var output = writer.toXML(rootElement);
+    var { xml: output } = writer.toXML(rootElement);
 
     // then
     expect(output).to.eql(
@@ -197,7 +197,7 @@ describe('Roundtrip', function() {
         rootElement
       } = await reader.fromXML(input, rootHandler);
 
-      var output = writer.toXML(rootElement);
+      var { xml: output } = writer.toXML(rootElement);
 
       // then
       expect(output).to.eql(input);
@@ -226,7 +226,7 @@ describe('Roundtrip', function() {
         rootElement
       } = await reader.fromXML(input, rootHandler);
 
-      var output = writer.toXML(rootElement);
+      var { xml: output } = writer.toXML(rootElement);
 
       // then
       expect(output).to.eql(input);
@@ -255,7 +255,7 @@ describe('Roundtrip', function() {
         rootElement
       } = await reader.fromXML(input, rootHandler);
 
-      var output = writer.toXML(rootElement);
+      var { xml: output } = writer.toXML(rootElement);
 
       // then
       expect(output).to.eql(input);
@@ -284,7 +284,7 @@ describe('Roundtrip', function() {
         rootElement
       } = await reader.fromXML(input, rootHandler);
 
-      var output = writer.toXML(rootElement);
+      var { xml: output } = writer.toXML(rootElement);
 
       // then
       expect(output).to.eql(input);
@@ -311,7 +311,7 @@ describe('Roundtrip', function() {
         rootElement
       } = await reader.fromXML(input, rootHandler);
 
-      var output = writer.toXML(rootElement);
+      var { xml: output } = writer.toXML(rootElement);
 
       // then
       expect(output).to.eql(input);
@@ -338,7 +338,7 @@ describe('Roundtrip', function() {
         rootElement
       } = await reader.fromXML(input, rootHandler);
 
-      var output = writer.toXML(rootElement);
+      var { xml: output } = writer.toXML(rootElement);
 
       // then
       expect(output).to.eql(input);
@@ -367,7 +367,7 @@ describe('Roundtrip', function() {
         rootElement
       } = await reader.fromXML(input, rootHandler);
 
-      var output = writer.toXML(rootElement);
+      var { xml: output } = writer.toXML(rootElement);
 
       // then
       expect(output).to.eql(input);
@@ -408,7 +408,7 @@ describe('Roundtrip', function() {
         rootElement
       } = await reader.fromXML(input, rootHandler);
 
-      var output = writer.toXML(rootElement);
+      var { xml: output } = writer.toXML(rootElement);
 
       // then
       expect(output).to.eql(input);
@@ -446,7 +446,7 @@ describe('Roundtrip', function() {
         rootElement
       } = await reader.fromXML(input, rootHandler);
 
-      var output = writer.toXML(rootElement);
+      var { xml: output } = writer.toXML(rootElement);
 
       // then
       expect(output).to.eql(input);
