@@ -6,6 +6,8 @@ All notable changes to [moddle-xml](https://github.com/bpmn-io/moddle-xml) are d
 
 ___Note:__ Yet to be released changes appear here._
 
+## 13.0.0
+
 * `FEAT`: return export `warnings` from `Writer#toXML` and attach them to export errors ([#83](https://github.com/bpmn-io/moddle-xml/issues/83))
 * `FEAT`: report generic attribute with unknown namespace prefix as export warning instead of `console.warn` ([#83](https://github.com/bpmn-io/moddle-xml/issues/83))
 * `FIX`: escape namespace URIs and reference IDs on export ([`GHSA-7f6h-27xg-f2fh`](https://github.com/bpmn-io/moddle-xml/security/advisories/GHSA-7f6h-27xg-f2fh))
