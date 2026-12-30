@@ -42,6 +42,7 @@ describe('Writer', function() {
           '<?xml version="1.0" encoding="UTF-8"?>\n' +
           '<props:root xmlns:props="http://properties" />');
       });
+
     });
 
 
@@ -934,6 +935,7 @@ describe('Writer', function() {
         // then
         expect(xml).to.eql('<na:Root xmlns:na="http://noalias" />');
       });
+
     });
 
 
@@ -1379,6 +1381,7 @@ describe('Writer', function() {
         // then
         expect(xml).to.eql(expectedXml);
       });
+
     });
 
   });

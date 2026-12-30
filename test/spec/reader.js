@@ -1828,6 +1828,7 @@ describe('Reader', function() {
           'xmlns': 'http://extensions'
         });
       });
+
     });
 
 
