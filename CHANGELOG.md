@@ -6,6 +6,9 @@ All notable changes to [moddle-xml](https://github.com/bpmn-io/moddle-xml) are d
 
 ___Note:__ Yet to be released changes appear here._
 
+* `CHORE`: improve parsing performance in various cases ([#89](https://github.com/bpmn-io/moddle-xml/pull/89))
+* `DEPS`: update to `saxen@12.1.2`
+
 ## 13.0.0
 
 * `FEAT`: return export `warnings` from `Writer#toXML` and attach them to export errors ([#83](https://github.com/bpmn-io/moddle-xml/issues/83))
