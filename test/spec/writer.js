@@ -1478,6 +1478,62 @@ describe('Writer', function() {
     ]);
 
 
+    it('should prefix element if default namespace got overridden', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.create('e:Root', {
+        ':xmlns': 'http://extensions',
+        extensions: [
+          extensionModel.create('e:Root', { ':xmlns': 'http://other' })
+        ]
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql(
+        '<root xmlns="http://extensions">' +
+          '<e:root xmlns:e="http://extensions" xmlns="http://other" />' +
+        '</root>'
+      );
+    });
+
+
+    it('should not override prefix used by other namespace', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.create('e:Root', {
+        ':xmlns': 'http://extensions',
+        'xmlns:e': 'http://other',
+        extensions: [
+          extensionModel.create('e:Root', {
+            ':xmlns': 'http://foo',
+            extensions: [
+              extensionModel.createAny('other:child', 'http://other', {})
+            ]
+          })
+        ]
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql(
+        '<root xmlns="http://extensions" xmlns:e="http://other">' +
+          '<e_1:root xmlns:e_1="http://extensions" xmlns="http://foo">' +
+            '<e:child />' +
+          '</e_1:root>' +
+        '</root>'
+      );
+    });
+
+
     describe('should deconflict namespace prefixes', function() {
 
       it('on nested Any', function() {
