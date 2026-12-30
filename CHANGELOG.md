@@ -6,6 +6,8 @@ All notable changes to [moddle-xml](https://github.com/bpmn-io/moddle-xml) are d
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FIX`: prefix elements on export if their default namespace got overridden ([#88](https://github.com/bpmn-io/moddle-xml/pull/88))
+
 ## 13.2.0
 
 * `CHORE`: improve parsing performance with nested namespaces
