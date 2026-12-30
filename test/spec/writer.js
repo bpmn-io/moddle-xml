@@ -1478,6 +1478,35 @@ describe('Writer', function() {
     ]);
 
 
+    it('should keep removed default namespace', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.create('e:Root', {
+        ':xmlns': 'http://extensions',
+        extensions: [
+          extensionModel.createAny('plain', undefined, {
+            xmlns: '',
+            $children: [
+              extensionModel.createAny('child', undefined, {})
+            ]
+          })
+        ]
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql(
+        '<root xmlns="http://extensions">' +
+          '<plain xmlns=""><child /></plain>' +
+        '</root>'
+      );
+    });
+
+
     it('should keep default namespace of element removing it', function() {
 
       // given
@@ -1536,6 +1565,30 @@ describe('Writer', function() {
       expect(warnings).to.have.length(1);
       expect(warnings[0].message).to.eql(
         'ignored xmlns="http://foo" on <root>, element is in namespace <http://other>'
+      );
+    });
+
+
+    it('should prefix element if default namespace got removed', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.create('e:Root', {
+        ':xmlns': 'http://extensions',
+        extensions: [
+          extensionModel.create('e:Root', { ':xmlns': '' })
+        ]
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql(
+        '<root xmlns="http://extensions">' +
+          '<e:root xmlns:e="http://extensions" xmlns="" />' +
+        '</root>'
       );
     });
 
