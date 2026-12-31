@@ -6,6 +6,9 @@ All notable changes to [moddle-xml](https://github.com/bpmn-io/moddle-xml) are d
 
 ___Note:__ Yet to be released changes appear here._
 
+* `CHORE`: improve parsing performance with nested namespaces
+* `DEPS`: update to `saxen@13.0.0`
+
 ## 13.1.0
 
 * `CHORE`: improve parsing performance in various cases ([#89](https://github.com/bpmn-io/moddle-xml/pull/89))
