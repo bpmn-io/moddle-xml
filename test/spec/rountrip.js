@@ -452,6 +452,87 @@ describe('Roundtrip', function() {
       expect(output).to.eql(input);
     });
 
+
+    it('should keep declarations next to custom default namespace', async function() {
+
+      // given
+      var extendedModel = createModel([ 'extensions' ]);
+
+      var reader = new Reader(extendedModel);
+      var writer = createWriter(extendedModel);
+
+      var rootHandler = reader.handler('e:Root');
+
+      var input =
+        '<e:root xmlns:e="http://extensions" xmlns:foo="http://foo" xmlns="http://default">' +
+          '<foo:child><bar a="A" /></foo:child>' +
+        '</e:root>';
+
+      // when
+      var {
+        rootElement
+      } = await reader.fromXML(input, rootHandler);
+
+      var { xml: output } = writer.toXML(rootElement);
+
+      // then
+      expect(output).to.eql(input);
+    });
+
+
+    it('should keep attribute with re-used well-known prefix', async function() {
+
+      // given
+      var extendedModel = createModel([ 'extensions', 'properties' ]);
+
+      var reader = new Reader(extendedModel);
+      var writer = createWriter(extendedModel);
+
+      var rootHandler = reader.handler('e:Root');
+
+      var input =
+        '<e:root xmlns:e="http://extensions" xmlns:props="http://other" props:foo="bar" />';
+
+      // when
+      var {
+        rootElement
+      } = await reader.fromXML(input, rootHandler);
+
+      var { xml: output } = writer.toXML(rootElement);
+
+      // then
+      expect(output).to.eql(input);
+    });
+
+
+    it('should keep attribute with re-used well-known prefix (nested)', async function() {
+
+      // given
+      var extendedModel = createModel([ 'extensions', 'properties' ]);
+
+      var reader = new Reader(extendedModel);
+      var writer = createWriter(extendedModel);
+
+      var rootHandler = reader.handler('e:Root');
+
+      var input =
+        '<e:root xmlns:e="http://extensions" xmlns:foo="http://foo">' +
+          '<foo:child xmlns:props="http://other" props:a="A">' +
+            '<foo:child props:b="B" />' +
+          '</foo:child>' +
+        '</e:root>';
+
+      // when
+      var {
+        rootElement
+      } = await reader.fromXML(input, rootHandler);
+
+      var { xml: output } = writer.toXML(rootElement);
+
+      // then
+      expect(output).to.eql(input);
+    });
+
   });
 
 
