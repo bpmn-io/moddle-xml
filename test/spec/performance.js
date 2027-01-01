@@ -25,6 +25,8 @@ describe('performance', function() {
 
   var NS_DEPTH = 1500;
 
+  var ATTRIBUTE_COUNT = 30000;
+
   // linear read / write stays far below this, a quadratic or stack-recursive
   // regression blows past it (or crashes outright)
   this.timeout(5000);
@@ -91,6 +93,25 @@ describe('performance', function() {
     var elementCount = (xml.match(/<props:complexNesting/g) || []).length;
 
     expect(elementCount).to.eql(DEPTH + 1);
+  });
+
+
+  it('should write element with many attributes', function() {
+
+    // given
+    var root = model.create('props:ComplexNesting');
+
+    for (var i = 0; i < ATTRIBUTE_COUNT; i++) {
+      root.$attrs[ 'a' + i ] = i;
+    }
+
+    // when
+    var xml = write(root);
+
+    // then
+    var attributeCount = (xml.match(/ a\d+="/g) || []).length;
+
+    expect(attributeCount).to.eql(ATTRIBUTE_COUNT);
   });
 
 
