@@ -1780,6 +1780,41 @@ describe('Reader', function() {
             'nested error: unrecognized element <unknownElement>');
     });
 
+
+    it('should ignore child with malformed attribute name', async function() {
+
+      // given
+      var reader = new Reader({ model: createModel([ 'extensions' ]), lax: true });
+      var rootHandler = reader.handler('e:Root');
+
+      var xml = '<e:root xmlns:e="http://extensions" xmlns:other="http://other">' +
+                  '<other:meta other:foo:bar="BAR" />' +
+                  '<e:id>FOO</e:id>' +
+                '</e:root>';
+
+      // when
+      var {
+        rootElement,
+        warnings
+      } = await reader.fromXML(xml, rootHandler);
+
+      // then
+      expect(rootElement).to.jsonEqual({
+        $type: 'e:Root',
+        id: 'FOO'
+      });
+
+      expect(warnings).to.have.length(1);
+
+      var warning = warnings[0];
+
+      expect(warning.message).to.eql(
+        'unparsable content <other:meta> detected\n\t' +
+            'line: 0\n\t' +
+            'column: 63\n\t' +
+            'nested error: expected <prefix:localName> or <localName>, got other:foo:bar');
+    });
+
   });
 
 
@@ -1808,6 +1843,32 @@ describe('Reader', function() {
           'xmlns:other': 'http://other',
           'other:foo' : 'BAR'
         });
+      });
+
+
+      it('should read extension attributes (nested)', async function() {
+
+        // given
+        var reader = new Reader(extensionModel);
+        var rootHandler = reader.handler('e:Root');
+
+        var xml =
+          '<e:root xmlns:e="http://extensions" xmlns:other="http://other">' +
+            '<other:meta other:foo="BAR" />' +
+          '</e:root>';
+
+        // when
+        var {
+          rootElement
+        } = await reader.fromXML(xml, rootHandler);
+
+        // then
+        expect(rootElement.extensions).to.jsonEqual([
+          {
+            $type: 'other:meta',
+            'other:foo': 'BAR'
+          }
+        ]);
       });
 
 
