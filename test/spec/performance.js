@@ -23,7 +23,9 @@ describe('performance', function() {
 
   var DEPTH = 50000;
 
-  var NS_DEPTH = 1500;
+  var NS_DEPTH = 5000;
+
+  var REDECLARED_DEPTH = 2000;
 
   var ATTRIBUTE_COUNT = 30000;
 
@@ -162,14 +164,45 @@ describe('performance', function() {
     var xml = createDeepNamespaceXML(NS_DEPTH);
 
     // when
-    var reader = new Reader(extensionModel);
-    var rootHandler = reader.handler('e:Root');
-
-    var { rootElement } = await reader.fromXML(xml, rootHandler);
+    var { rootElement } = await readExtensions(xml);
 
     // then
     expect(write(rootElement)).to.eql(xml);
   });
+
+
+  it('should round-trip deeply nested, re-declared prefix', async function() {
+
+    // given
+    var xml = createRedeclaredPrefixXML(REDECLARED_DEPTH);
+
+    // when
+    var { rootElement } = await readExtensions(xml);
+    var output = write(rootElement);
+
+    // then
+    var declarationCount = (output.match(/ xmlns:/g) || []).length;
+
+    expect(declarationCount).to.eql(REDECLARED_DEPTH + 1);
+  });
+
+  function readExtensions(xml) {
+    var reader = new Reader(extensionModel);
+    var rootHandler = reader.handler('e:Root');
+
+    return reader.fromXML(xml, rootHandler);
+  }
+
+  function createRedeclaredPrefixXML(depth) {
+    var open = '<e:root xmlns:e="http://extensions">',
+        close = '</e:root>';
+
+    for (var i = 0; i < depth - 1; i++) {
+      open += '<p:e xmlns:p="urn:' + i + '">';
+    }
+
+    return open + '<p:e xmlns:p="urn:' + (depth - 1) + '" />' + '</p:e>'.repeat(depth - 1) + close;
+  }
 
   function createDeepNamespaceXML(depth) {
     var open = '<e:root xmlns:e="http://extensions">',
