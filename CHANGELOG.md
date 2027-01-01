@@ -6,6 +6,8 @@ All notable changes to [moddle-xml](https://github.com/bpmn-io/moddle-xml) are d
 
 ___Note:__ Yet to be released changes appear here._
 
+## 13.3.0
+
 * `FIX`: prefix elements on export if their default namespace got overridden ([#88](https://github.com/bpmn-io/moddle-xml/pull/88))
 * `FIX`: ignore `xmlns` conflicting with the element namespace on export, and warn ([#88](https://github.com/bpmn-io/moddle-xml/pull/88))
 * `FIX`: keep `xmlns=""` on export ([#88](https://github.com/bpmn-io/moddle-xml/pull/88))
