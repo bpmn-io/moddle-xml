@@ -168,7 +168,7 @@ describe('Roundtrip', function() {
     // then
     expect(output).to.eql(
       '<base:Root xmlns:base="http://base" xmlns:test="http://test" ownAttr="B">' +
-      '<test:test duplicate="2" />' +
+      '<test:test test:duplicate="1" duplicate="2" />' +
     '</base:Root>');
   });
 
@@ -361,6 +361,85 @@ describe('Roundtrip', function() {
             '<Foo xmi:type="Some" y="100" />' +
           '</Bar>' +
         '</e:root>';
+
+      // when
+      var {
+        rootElement
+      } = await reader.fromXML(input, rootHandler);
+
+      var { xml: output } = writer.toXML(rootElement);
+
+      // then
+      expect(output).to.eql(input);
+    });
+
+
+    it('should keep prefixed and un-prefixed attribute', async function() {
+
+      // given
+      var extendedModel = createModel([ 'extensions' ]);
+
+      var reader = new Reader(extendedModel);
+      var writer = createWriter(extendedModel);
+
+      var rootHandler = reader.handler('e:Root');
+
+      var input =
+        '<e:root xmlns:e="http://extensions">' +
+          '<foo:bar xmlns:foo="http://foo" id="A" foo:id="B" />' +
+        '</e:root>';
+
+      // when
+      var {
+        rootElement
+      } = await reader.fromXML(input, rootHandler);
+
+      var { xml: output } = writer.toXML(rootElement);
+
+      // then
+      expect(output).to.eql(input);
+    });
+
+
+    it('should keep prefixed attribute with overridden default namespace', async function() {
+
+      // given
+      var extendedModel = createModel([ 'extensions' ]);
+
+      var reader = new Reader(extendedModel);
+      var writer = createWriter(extendedModel);
+
+      var rootHandler = reader.handler('e:Root');
+
+      var input =
+        '<root xmlns:e="http://extensions" xmlns="http://extensions">' +
+          '<bar xmlns="http://bar" e:foo="A" />' +
+        '</root>';
+
+      // when
+      var {
+        rootElement
+      } = await reader.fromXML(input, rootHandler);
+
+      var { xml: output } = writer.toXML(rootElement);
+
+      // then
+      expect(output).to.eql(input);
+    });
+
+
+    it('should keep prefixed <xmlns> attribute', async function() {
+
+      // given
+      var extendedModel = createModel([ 'extensions' ]);
+
+      var reader = new Reader(extendedModel);
+      var writer = createWriter(extendedModel);
+
+      var rootHandler = reader.handler('e:Root');
+
+      var input =
+        '<e:root xmlns:e="http://extensions" e:xmlns="A" />';
 
       // when
       var {
