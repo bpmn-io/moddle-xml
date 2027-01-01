@@ -12,8 +12,8 @@ ___Note:__ Yet to be released changes appear here._
 * `FIX`: keep prefix of generic attributes on export, also if created via API ([#92](https://github.com/bpmn-io/moddle-xml/pull/92))
 * `FIX`: keep attributes that re-use a well-known prefix for another namespace ([#87](https://github.com/bpmn-io/moddle-xml/issues/87))
 * `FIX`: keep namespace of attributes with re-declared prefix on export ([#91](https://github.com/bpmn-io/moddle-xml/pull/91))
-* `FIX`: improve export performance with many attributes ([`GHSA-5c89-2xq9-8cph`](https://github.com/bpmn-io/moddle-xml/security/advisories/GHSA-5c89-2xq9-8cph))
-* `FIX`: improve export performance with nested namespaces ([`GHSA-5c89-2xq9-8cph`](https://github.com/bpmn-io/moddle-xml/security/advisories/GHSA-5c89-2xq9-8cph))
+* `FIX`: improve export performance with many attributes ([#96](https://github.com/bpmn-io/moddle-xml/pull/96), [`GHSA-5c89-2xq9-8cph`](https://github.com/bpmn-io/moddle-xml/security/advisories/GHSA-5c89-2xq9-8cph))
+* `FIX`: improve export performance with nested namespaces ([#95](https://github.com/bpmn-io/moddle-xml/pull/95), [`GHSA-5c89-2xq9-8cph`](https://github.com/bpmn-io/moddle-xml/security/advisories/GHSA-5c89-2xq9-8cph))
 
 ## 13.2.0
 
