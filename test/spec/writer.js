@@ -1478,6 +1478,68 @@ describe('Writer', function() {
     ]);
 
 
+    it('should keep default namespace of element removing it', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.createAny('root', 'http://other', {
+        xmlns: ''
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql('<root xmlns="http://other" />');
+    });
+
+
+    it('should warn if element removes its own default namespace', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.createAny('root', 'http://other', {
+        xmlns: ''
+      });
+
+      // when
+      var { warnings } = writer.toXML(root);
+
+      // then
+      expect(warnings).to.have.length(1);
+      expect(warnings[0]).to.include({
+        message: 'ignored xmlns="" on <root>, element is in namespace <http://other>',
+        element: root,
+        property: 'xmlns',
+        value: ''
+      });
+    });
+
+
+    it('should keep default namespace of element overriding it', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.createAny('root', 'http://other', {
+        xmlns: 'http://foo'
+      });
+
+      // when
+      var { xml, warnings } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql('<root xmlns="http://other" />');
+
+      expect(warnings).to.have.length(1);
+      expect(warnings[0].message).to.eql(
+        'ignored xmlns="http://foo" on <root>, element is in namespace <http://other>'
+      );
+    });
+
+
     it('should prefix element if default namespace got overridden', function() {
 
       // given
