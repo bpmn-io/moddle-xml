@@ -2015,6 +2015,94 @@ describe('Writer', function() {
     });
 
 
+    it('should write prefixed attribute with re-declared prefix', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.create('e:Root', {
+        'xmlns:e': 'http://extensions',
+        'xmlns:foo': 'http://extensions',
+        extensions: [
+          extensionModel.create('e:Root', {
+            'xmlns:foo': 'http://other',
+            'foo:bar': 'A'
+          })
+        ]
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql(
+        '<foo:root xmlns:foo="http://extensions">' +
+          '<foo:root xmlns:foo_1="http://other" foo_1:bar="A" />' +
+        '</foo:root>'
+      );
+    });
+
+
+    it('should write nested attribute with prefix of renamed parent', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.create('e:Root', {
+        'xmlns:bar': 'http://foo',
+        extensions: [
+          extensionModel.createAny('foo:parent', 'http://foo', {
+            $children: [
+              extensionModel.createAny('other:child', 'http://other', { 'foo:attr': 'A' })
+            ]
+          })
+        ]
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql(
+        '<e:root xmlns:e="http://extensions" xmlns:bar="http://foo" xmlns:other="http://other">' +
+          '<bar:parent><other:child bar:attr="A" /></bar:parent>' +
+        '</e:root>'
+      );
+    });
+
+
+    it('should write attributes of siblings re-using prefix', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.create('e:Root', {
+        extensions: [
+          extensionModel.createAny('foo:first', 'http://a', { 'foo:bar': 'A' }),
+          extensionModel.createAny('foo:second', 'http://b', {
+            'foo:bar': 'B',
+            $children: [
+              extensionModel.createAny('other:child', 'http://other', { 'foo:bar': 'C' })
+            ]
+          })
+        ]
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql(
+        '<e:root xmlns:e="http://extensions" xmlns:foo="http://a" xmlns:foo_1="http://b">' +
+          '<foo:first foo:bar="A" />' +
+          '<foo_1:second xmlns:other="http://other" foo_1:bar="B">' +
+            '<other:child foo_1:bar="C" />' +
+          '</foo_1:second>' +
+        '</e:root>'
+      );
+    });
+
+
     it('should strip redundant nested custom', function() {
 
       // given
