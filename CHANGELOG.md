@@ -6,7 +6,9 @@ All notable changes to [moddle-xml](https://github.com/bpmn-io/moddle-xml) are d
 
 ___Note:__ Yet to be released changes appear here._
 
+* `FIX`: keep prefixed attributes in default namespace ([#94](https://github.com/bpmn-io/moddle-xml/pull/94))
 * `CHORE`: require `Node >= 22.12` ([#94](https://github.com/bpmn-io/moddle-xml/pull/94))
+* `DEPS`: update to `saxen@14.0.0` ([#94](https://github.com/bpmn-io/moddle-xml/pull/94))
 
 ### Breaking Changes
 

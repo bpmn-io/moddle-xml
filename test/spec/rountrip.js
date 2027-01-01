@@ -533,6 +533,37 @@ describe('Roundtrip', function() {
       expect(output).to.eql(input);
     });
 
+
+    it('should keep prefixed attribute in default namespace', async function() {
+
+      // given
+      var extendedModel = createModel([ 'extensions' ]);
+
+      var reader = new Reader(extendedModel);
+      var writer = createWriter(extendedModel);
+
+      var rootHandler = reader.handler('e:Root');
+
+      var input =
+        '<e:root xmlns:e="http://extensions">' +
+          '<bar xmlns="http://bar" xmlns:b="http://bar" id="A" b:id="B" />' +
+        '</e:root>';
+
+      // when
+      var {
+        rootElement
+      } = await reader.fromXML(input, rootHandler);
+
+      var { xml: output } = writer.toXML(rootElement);
+
+      // then
+      expect(output).to.eql(
+        '<e:root xmlns:e="http://extensions">' +
+          '<bar xmlns="http://bar" xmlns:ns0="http://bar" id="A" ns0:id="B" />' +
+        '</e:root>'
+      );
+    });
+
   });
 
 
