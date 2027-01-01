@@ -9,6 +9,7 @@ ___Note:__ Yet to be released changes appear here._
 * `FIX`: prefix elements on export if their default namespace got overridden ([#88](https://github.com/bpmn-io/moddle-xml/pull/88))
 * `FIX`: ignore `xmlns` conflicting with the element namespace on export, and warn ([#88](https://github.com/bpmn-io/moddle-xml/pull/88))
 * `FIX`: keep `xmlns=""` on export ([#88](https://github.com/bpmn-io/moddle-xml/pull/88))
+* `FIX`: keep prefix of generic attributes on export, also if created via API ([#92](https://github.com/bpmn-io/moddle-xml/pull/92))
 
 ## 13.2.0
 

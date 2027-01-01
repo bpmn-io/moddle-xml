@@ -1950,11 +1950,68 @@ describe('Writer', function() {
 
       var expectedXml =
         '<root xmlns="http://extensions">' +
-          '<bar:bar xmlns:bar="http://bar" attr="ATTR" />' +
+          '<bar:bar xmlns:bar="http://bar" bar:attr="ATTR" />' +
         '</root>';
 
       // then
       expect(xml).to.eql(expectedXml);
+    });
+
+
+    it('should write prefixed attribute in default namespace', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.create('e:Root', {
+        extensions: [
+          extensionModel.createAny('foo:bar', 'http://foo', {
+            'xmlns': 'http://foo',
+            'id': 'A',
+            'foo:id': 'B'
+          })
+        ]
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql(
+        '<e:root xmlns:e="http://extensions">' +
+          '<bar xmlns="http://foo" xmlns:foo="http://foo" id="A" foo:id="B" />' +
+        '</e:root>'
+      );
+    });
+
+
+    it('should write prefixed attribute with overridden prefix', function() {
+
+      // given
+      var writer = createWriter(extensionModel);
+
+      var root = extensionModel.create('e:Root', {
+        ':xmlns': 'http://extensions',
+        'xmlns:e': 'http://other',
+        extensions: [
+          extensionModel.create('e:Root', {
+            'xmlns:o': 'http://other',
+            'xmlns:e': 'http://extensions',
+            'e:foo': 'A',
+            'o:foo': 'B'
+          })
+        ]
+      });
+
+      // when
+      var { xml } = writer.toXML(root);
+
+      // then
+      expect(xml).to.eql(
+        '<root xmlns="http://extensions" xmlns:e="http://other">' +
+          '<e:root xmlns:e="http://extensions" xmlns:o="http://other" e:foo="A" o:foo="B" />' +
+        '</root>'
+      );
     });
 
 
@@ -1981,7 +2038,7 @@ describe('Writer', function() {
 
       var expectedXml =
         '<root xmlns="http://extensions" xmlns:bar="http://bar">' +
-          '<bar:bar attr="ATTR" />' +
+          '<bar:bar bar:attr="ATTR" />' +
         '</root>';
 
       // then
@@ -2016,7 +2073,7 @@ describe('Writer', function() {
       var expectedXml =
         '<root xmlns="http://extensions" xmlns:otherBar="http://bar" ' +
               'xmlns:otherFoo="http://foo">' +
-          '<otherBar:bar attr="ATTR" otherFoo:attr="FOO_ATTR" />' +
+          '<otherBar:bar otherBar:attr="ATTR" otherFoo:attr="FOO_ATTR" />' +
         '</root>';
 
       // then
@@ -2046,7 +2103,7 @@ describe('Writer', function() {
 
       var expectedXml =
         '<root xmlns="http://extensions" xmlns:otherBar="http://bar">' +
-          '<otherBar:bar attr="ATTR" />' +
+          '<otherBar:bar otherBar:attr="ATTR" />' +
         '</root>';
 
       // then
