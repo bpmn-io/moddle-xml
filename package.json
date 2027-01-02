@@ -40,7 +40,7 @@
     }
   ],
   "engines": {
-    "node": ">= 18"
+    "node": ">= 22.12"
   },
   "files": [
     "dist"
@@ -58,7 +58,7 @@
   },
   "dependencies": {
     "min-dash": "^5.1.0",
-    "saxen": "^13.0.0"
+    "saxen": "^14.0.0"
   },
   "peerDependencies": {
     "moddle": ">= 6.2.0"
